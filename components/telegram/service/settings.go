@@ -1,6 +1,8 @@
+//go:build !minimal
+
 package telegram
 
-import integrationtelegram "github.com/MalenkiySolovey/solovey-ui/internal/integrations/telegram"
+import integrationtelegram "github.com/MalenkiySolovey/solovey-ui/componentkit/telegram"
 
 type telegramBotCredentials struct {
 	Token  string

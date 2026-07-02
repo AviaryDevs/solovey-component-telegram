@@ -1,3 +1,5 @@
+//go:build !minimal
+
 package telegram
 
 import (
@@ -6,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	integrationtelegram "github.com/MalenkiySolovey/solovey-ui/internal/integrations/telegram"
+	integrationtelegram "github.com/MalenkiySolovey/solovey-ui/componentkit/telegram"
 )
 
 var (

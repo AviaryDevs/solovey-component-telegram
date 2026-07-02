@@ -1,20 +1,24 @@
-package service
+//go:build !minimal
+
+package telegram_test
 
 import (
 	"net/http"
 	"sync"
 	"testing"
 
+	integrationtelegram "github.com/MalenkiySolovey/solovey-ui/componentkit/telegram"
+	telegramservice "github.com/MalenkiySolovey/solovey-ui/components/telegram/service"
 	"github.com/MalenkiySolovey/solovey-ui/database/model"
 	dbsqlite "github.com/MalenkiySolovey/solovey-ui/database/sqlite"
-	integrationtelegram "github.com/MalenkiySolovey/solovey-ui/internal/integrations/telegram"
+	coreservice "github.com/MalenkiySolovey/solovey-ui/service"
 )
 
 func TestTelegramHTTPClientConcurrentReloadRaceAnchorIssue21(t *testing.T) {
 	settingService := initSettingTestDB(t)
 	setTelegramProxyConfigIssue21(t, settingService, integrationtelegram.ProxyConfig{URL: "http://8.8.8.8:8080"})
-	service := &TelegramService{}
-	seed, err := service.getTelegramHTTPClient()
+	service := &telegramservice.Service{Settings: testTelegramSettings{}}
+	seed, err := service.HTTPClient()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -32,7 +36,7 @@ func TestTelegramHTTPClientConcurrentReloadRaceAnchorIssue21(t *testing.T) {
 		go func(index int) {
 			defer wg.Done()
 			<-start
-			client, err := service.getTelegramHTTPClient()
+			client, err := service.HTTPClient()
 			if err != nil {
 				errs <- err
 				return
@@ -64,12 +68,12 @@ func TestTelegramHTTPClientReusesClientOnSameConfigIssue21(t *testing.T) {
 	settingService := initSettingTestDB(t)
 	setTelegramProxyConfigIssue21(t, settingService, integrationtelegram.ProxyConfig{})
 
-	service := &TelegramService{}
-	first, err := service.getTelegramHTTPClient()
+	service := &telegramservice.Service{Settings: testTelegramSettings{}}
+	first, err := service.HTTPClient()
 	if err != nil {
 		t.Fatal(err)
 	}
-	second, err := service.getTelegramHTTPClient()
+	second, err := service.HTTPClient()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -81,13 +85,13 @@ func TestTelegramHTTPClientReusesClientOnSameConfigIssue21(t *testing.T) {
 func TestTelegramHTTPClientReplacesClientOnDifferentConfigIssue21(t *testing.T) {
 	settingService := initSettingTestDB(t)
 	setTelegramProxyConfigIssue21(t, settingService, integrationtelegram.ProxyConfig{})
-	seed, err := (&TelegramService{}).getTelegramHTTPClient()
+	seed, err := (&telegramservice.Service{Settings: testTelegramSettings{}}).HTTPClient()
 	if err != nil {
 		t.Fatal(err)
 	}
 	setTelegramProxyConfigIssue21(t, settingService, integrationtelegram.ProxyConfig{URL: "http://8.8.8.8:8080"})
 
-	client, err := (&TelegramService{}).getTelegramHTTPClient()
+	client, err := (&telegramservice.Service{Settings: testTelegramSettings{}}).HTTPClient()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -99,7 +103,7 @@ func TestTelegramHTTPClientReplacesClientOnDifferentConfigIssue21(t *testing.T) 
 	}
 }
 
-func setTelegramProxyConfigIssue21(t *testing.T, settingService *SettingService, cfg integrationtelegram.ProxyConfig) {
+func setTelegramProxyConfigIssue21(t *testing.T, settingService *coreservice.SettingService, cfg integrationtelegram.ProxyConfig) {
 	t.Helper()
 	if _, err := settingService.GetAllSetting(); err != nil {
 		t.Fatal(err)
