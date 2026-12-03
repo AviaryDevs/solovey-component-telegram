@@ -3,7 +3,7 @@
 package settings
 
 import (
-	"github.com/MalenkiySolovey/solovey-component-telegram/internal/schedule"
+	"github.com/AviaryDevs/solovey-component-telegram/internal/schedule"
 	"github.com/robfig/cron/v3"
 )
 

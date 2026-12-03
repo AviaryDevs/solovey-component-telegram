@@ -1,4 +1,4 @@
-github.com/MalenkiySolovey/solovey-host v0.2.0 h1:aHILNCSiIh6EUuCC+jWQpk/Wh2D3ZTO0I29SzHzrF+Q=
-github.com/MalenkiySolovey/solovey-host v0.2.0/go.mod h1:BUYlv5O5C9TrMoulPD+aNflUfPccG7N9DAJilI3itXI=
+github.com/AviaryDevs/solovey-host v0.12.10 h1:1q3jKjKbiK0tMFb8wRIozBh95oiGk05NkGpDj9tkKQ4=
+github.com/AviaryDevs/solovey-host v0.12.10/go.mod h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=
 github.com/robfig/cron/v3 v3.0.1 h1:WdRxkvbJztn8LMz/QEvLN5sBU+xKpSqwwUO1Pjr4qDs=
 github.com/robfig/cron/v3 v3.0.1/go.mod h1:eQICP3HwyT7UooqI/z+Ov+PtYAWygg1TEWWzGIFLtro=

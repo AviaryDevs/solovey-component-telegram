@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	telegramservice "github.com/MalenkiySolovey/solovey-component-telegram/service"
+	telegramservice "github.com/AviaryDevs/solovey-component-telegram/service"
 )
 
 const discoveryTestToken = "123456:discovery-test-token"

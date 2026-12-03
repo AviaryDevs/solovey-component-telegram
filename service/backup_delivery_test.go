@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	telegram "github.com/MalenkiySolovey/solovey-component-telegram/service"
+	telegram "github.com/AviaryDevs/solovey-component-telegram/service"
 )
 
 type backupSettings struct {

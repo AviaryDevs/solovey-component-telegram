@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	telegramschedule "github.com/MalenkiySolovey/solovey-component-telegram/internal/schedule"
+	telegramschedule "github.com/AviaryDevs/solovey-component-telegram/internal/schedule"
 	"github.com/robfig/cron/v3"
 )
 

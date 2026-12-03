@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/MalenkiySolovey/solovey-component-telegram/jobs"
+	"github.com/AviaryDevs/solovey-component-telegram/jobs"
 	"github.com/robfig/cron/v3"
 )
 

@@ -3,7 +3,7 @@
 package telegram
 
 import (
-	"github.com/MalenkiySolovey/solovey-host/redact"
+	"github.com/AviaryDevs/solovey-host/redact"
 )
 
 func (s *Service) NotifyEvent(event string, fields map[string]string) {

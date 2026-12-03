@@ -5,8 +5,8 @@ package telegram
 import (
 	"context"
 	"errors"
-	"github.com/MalenkiySolovey/solovey-component-telegram/jobs"
-	host "github.com/MalenkiySolovey/solovey-host/componenthost"
+	"github.com/AviaryDevs/solovey-component-telegram/jobs"
+	host "github.com/AviaryDevs/solovey-host/componenthost"
 	"github.com/robfig/cron/v3"
 	"sync"
 )

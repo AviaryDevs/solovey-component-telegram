@@ -10,8 +10,8 @@ import (
 	"mime/multipart"
 	"net/http"
 
-	integrationtelegram "github.com/MalenkiySolovey/solovey-host/componentkit/telegram"
-	"github.com/MalenkiySolovey/solovey-host/redact"
+	integrationtelegram "github.com/AviaryDevs/solovey-host/componentkit/telegram"
+	"github.com/AviaryDevs/solovey-host/redact"
 )
 
 func (s *Service) TestTelegram() Result {
