@@ -6,11 +6,20 @@ import {execFileSync,spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 
 const root=fileURLToPath(new URL('../',import.meta.url)),frontend=path.join(root,'frontend')
-const sdk=fs.realpathSync.native(path.resolve(process.argv[2]??path.join(root,'.host-ui/frontend')))
 const pin=JSON.parse(fs.readFileSync(path.join(root,'HOST_UI_PIN.json')))
-assert.equal(pin.repository,'MalenkiySolovey/solovey-ui')
+assert.match(pin.repository,/^[A-Za-z0-9-]+\/solovey-ui$/)
 assert.equal(pin.apiVersion,'1.0')
 assert.match(pin.sourceCommit,/^[a-f0-9]{40}$/)
+if(process.argv[2]==='--checkout') {
+ const {version,references,registryProjectionSHA256}=JSON.parse(fs.readFileSync(path.join(root,'.github/solovey-sources.json')))
+ assert.equal(version,1)
+ assert.equal(createHash('sha256').update(JSON.stringify({version,references})).digest('hex'),registryProjectionSHA256)
+ const repository=references['product.fixtureRepository']
+ assert.match(repository,/^[A-Za-z0-9-]+\/solovey-ui$/)
+ fs.writeFileSync(1,`repository=${repository}\ncommit=${pin.sourceCommit}\n`)
+ process.exit(0)
+}
+const sdk=fs.realpathSync.native(path.resolve(process.argv[2]??path.join(root,'.host-ui/frontend')))
 assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:sdk,encoding:'utf8'}).trim(),pin.sourceCommit,'UI SDK source commit mismatch')
 execFileSync('git',['diff','--exit-code',pin.sourceCommit,'--','frontend'],{cwd:path.resolve(sdk,'..'),stdio:'pipe'})
 for(const [name,expected] of Object.entries(pin.files)) {

@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	telegram "github.com/MalenkiySolovey/solovey-component-telegram/service"
+	telegram "github.com/AviaryDevs/solovey-component-telegram/service"
 )
 
 type deliverySettings struct {

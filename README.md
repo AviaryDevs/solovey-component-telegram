@@ -31,7 +31,7 @@ This is trusted first-party build-time code. A new source commit is a candidate 
 
 Use Go 1.26.10 with GOWORK=off and GOFLAGS=-mod=readonly:
 
-    go test -race -count=1 ./... github.com/MalenkiySolovey/solovey-host/componentkit/telegram
+    node scripts/check-source.mjs --race
     go vet ./...
     node scripts/check-source.mjs
 
@@ -43,6 +43,6 @@ The checker verifies the source identity and reuses that checkout's locked tools
 
 ## Compatibility and licensing
 
-Component ID telegram; component manifest version 1; delivery in-process; Host API solovey.component-host/v1; UI API 1.0. The module requires solovey-host v0.2.0. Component module SemVer is independent of product versioning. Existing setting/secret keys and encrypted data are unchanged.
+Component ID telegram; component manifest version 1; delivery in-process; Host API solovey.component-host/v1; UI API 1.0. The Host version is pinned in [go.mod](go.mod). Component module SemVer is independent of product versioning. Existing setting/secret keys and encrypted data are unchanged.
 
 Licensed under GPL-3.0-only. LICENSE and NOTICE retain the original terms and attribution. SOURCE_PROVENANCE.json traces original source blobs, authors and complete per-file history. The isolated filtered Telegram history is preserved in Git ancestry; shared Host code retains its separate source owner.

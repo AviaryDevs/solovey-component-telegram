@@ -4,13 +4,13 @@ package telegram
 
 import (
 	"context"
-	"github.com/MalenkiySolovey/solovey-host/scheduler"
+	"github.com/AviaryDevs/solovey-host/scheduler"
 	"io"
 	"strings"
 	"sync"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-host/redact"
+	"github.com/AviaryDevs/solovey-host/redact"
 )
 
 const (

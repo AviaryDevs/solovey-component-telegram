@@ -4,7 +4,7 @@ package telegram_test
 
 import (
 	"context"
-	telegramservice "github.com/MalenkiySolovey/solovey-component-telegram/service"
+	telegramservice "github.com/AviaryDevs/solovey-component-telegram/service"
 	"sync"
 	"sync/atomic"
 	"testing"

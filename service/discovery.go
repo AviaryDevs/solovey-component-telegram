@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	integrationtelegram "github.com/MalenkiySolovey/solovey-host/componentkit/telegram"
+	integrationtelegram "github.com/AviaryDevs/solovey-host/componentkit/telegram"
 )
 
 const discoveryTimeout = 10 * time.Second

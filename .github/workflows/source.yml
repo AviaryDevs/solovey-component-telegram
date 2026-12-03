@@ -32,17 +32,20 @@ jobs:
       - name: Source provenance and dependency boundaries
         run: node scripts/check-source.mjs
       - name: Feature and shared transport race regressions
-        run: go test -race -count=1 ./... github.com/MalenkiySolovey/solovey-host/componentkit/telegram
+        run: node scripts/check-source.mjs --race
       - name: Vet and minimal descriptor
         run: |
+          go mod tidy -diff
+          go mod verify
           go vet ./...
           go test -tags minimal ./...
       - name: Resolve accepted first-party UI API
         id: sdk
-        run: node -e "const fs=require('fs');const pin=require('./HOST_UI_PIN.json');if(!/^[a-f0-9]{40}$/.test(pin.sourceCommit))throw Error('invalid UI SDK commit');fs.appendFileSync(process.env.GITHUB_OUTPUT,'commit='+pin.sourceCommit+'\n')"
+        shell: bash
+        run: node scripts/check-frontend.mjs --checkout >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          repository: MalenkiySolovey/solovey-ui
+          repository: ${{ steps.sdk.outputs.repository }}
           ref: ${{ steps.sdk.outputs.commit }}
           path: .host-ui
           persist-credentials: false

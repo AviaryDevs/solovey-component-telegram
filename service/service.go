@@ -6,9 +6,9 @@ package telegram
 import (
 	"context"
 	"errors"
-	"github.com/MalenkiySolovey/solovey-host/auditrecord"
-	transport "github.com/MalenkiySolovey/solovey-host/componentkit/telegram"
-	"github.com/MalenkiySolovey/solovey-host/scheduler"
+	"github.com/AviaryDevs/solovey-host/auditrecord"
+	transport "github.com/AviaryDevs/solovey-host/componentkit/telegram"
+	"github.com/AviaryDevs/solovey-host/scheduler"
 	"net/http"
 )
 
