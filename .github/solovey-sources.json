@@ -3,7 +3,7 @@
   "references": {
     "component-telegram.module": "github.com/AviaryDevs/solovey-component-telegram",
     "host.module": "github.com/AviaryDevs/solovey-host",
-    "product.fixtureRepository": "MalenkiySolovey/solovey-ui"
+    "product.fixtureRepository": "AviaryDevs/solovey-ui"
   },
-  "registryProjectionSHA256": "2b7d3437d8d26f65cf24f081b49debec990a91190503181483a6efcc04ed6427"
+  "registryProjectionSHA256": "6fbf924b3dd7e52f2de5a033b289ac34de875e1204b6990e4dfa4961f7ade342"
 }
