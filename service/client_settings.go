@@ -2,31 +2,24 @@
 
 package telegram
 
-import (
-	"errors"
+type proxyConfig struct{ url, username, password string }
 
-	integrationtelegram "github.com/AviaryDevs/solovey-ui/componentkit/telegram"
-)
-
-func (s *Service) telegramProxyConfig() (integrationtelegram.ProxyConfig, error) {
-	if s == nil || s.Settings == nil {
-		return integrationtelegram.ProxyConfig{}, errors.New("telegram settings are unavailable")
-	}
-	proxyURL, err := s.Settings.GetTelegramProxyURL()
+func telegramProxyConfig(settings TransportSettings) (proxyConfig, error) {
+	proxyURL, err := settings.GetTelegramProxyURL()
 	if err != nil {
-		return integrationtelegram.ProxyConfig{}, err
+		return proxyConfig{}, err
 	}
-	username, err := s.Settings.GetTelegramProxyUsername()
+	username, err := settings.GetTelegramProxyUsername()
 	if err != nil {
-		return integrationtelegram.ProxyConfig{}, err
+		return proxyConfig{}, err
 	}
-	password, err := s.Settings.GetTelegramProxyPassword()
+	password, err := settings.GetTelegramProxyPassword()
 	if err != nil {
-		return integrationtelegram.ProxyConfig{}, err
+		return proxyConfig{}, err
 	}
-	return integrationtelegram.ProxyConfig{
-		URL:      proxyURL,
-		Username: username,
-		Password: password,
+	return proxyConfig{
+		url:      proxyURL,
+		username: username,
+		password: password,
 	}, nil
 }

@@ -558,5 +558,35 @@
         "27f6b0b78b4c38b06bdf8a4a5140051256b14863\t2026-07-02T16:59:26+03:00\tMalenkiySolovey <147066644+MalenkiySolovey@users.noreply.github.com>\tPrepare Solovey UI 2026.2.0 release"
       ]
     }
-  ]
+  ],
+  "transportTransfer": {
+    "repository": "AviaryDevs/solovey-ui",
+    "sourceCommit": "c1f48af16bb42b2e437eeccb2620efc2333b8ee1",
+    "filteredHistoryCommit": "f9a03563d1ee92991457c454c3ca6a8daca62084",
+    "relocationCommit": "e9de2bdbdf4ce6879a6e996ede9a83625f27958b",
+    "commitCount": 11,
+    "files": [
+      {
+        "source": "components/telegram/service/http.go",
+        "destination": "service/client_transport.go",
+        "originalBlob": "78ba21f3e221f89c815c46595c7e063a9aa0bfe6",
+        "originalSHA256": "c31269bedfd66b95ba1729c0d5509a031bdc233e779f9be6d4d2c277621cb933",
+        "destinationSHA256": "ab7e91049f1fabc241cdbce62e5689d4c57dbf9bf3378d3639368bd019aee8a3"
+      },
+      {
+        "source": "components/telegram/service/settings.go",
+        "destination": "service/client_settings.go",
+        "originalBlob": "dc0c31915ae06dd280ebf6fc11fa435cd8f7a4a2",
+        "originalSHA256": "396c47bdf116cdd92c194e30b60ecd259938d1c718f9f98424549426da0f1591",
+        "destinationSHA256": "23d57b1092fe94aeb70e275252001c38001f94cf92ce3f1a3e1469b383cdbb85"
+      },
+      {
+        "source": "components/telegram/service/telegram_proxy_race_test.go",
+        "destination": "service/client_transport_test.go",
+        "originalBlob": "cb5e6425e6c4eac6255696528b5748d088d6fb74",
+        "originalSHA256": "f3431617cea1350a808cbd343a8b2f8083462ea063c2c82b3644dfa74239ca64",
+        "destinationSHA256": "f28f191d392399d05aaeff4ad8246168b1f6000af9fe33320f0c4b81d5f0adef"
+      }
+    ]
+  }
 }

@@ -39,6 +39,28 @@ for(const record of source.files) {
   (match,leading,module)=>projectedModules.has(module)?leading+`github.com/${originalOwner}/${module.split('/')[2]}`:match):bytes
  assert.equal(createHash('sha256').update(original).digest('hex'),record.destinationSHA256,`mapped source drift: ${record.destination}`)
 }
+const transfer=source.transportTransfer
+const git=args=>execFileSync('git',args,{cwd:root})
+const sha256=bytes=>createHash('sha256').update(bytes).digest('hex')
+assert.equal(transfer.repository,'AviaryDevs/solovey-ui')
+for (const field of ['sourceCommit','filteredHistoryCommit','relocationCommit']) assert.match(transfer[field],/^[a-f0-9]{40}$/)
+for (const commit of [transfer.filteredHistoryCommit,transfer.relocationCommit]) git(['merge-base','--is-ancestor',commit,'HEAD'])
+const retained=git(['log','--format=%(trailers:key=Original-Commit,valueonly)',transfer.filteredHistoryCommit]).toString('utf8').trim().split(/\s+/)
+assert.equal(retained.length,transfer.commitCount)
+assert.equal(new Set(retained).size,transfer.commitCount)
+assert.ok(retained.every(origin=>/^AviaryDevs\/solovey-ui@[a-f0-9]{40}$/.test(origin)))
+assert.deepEqual(transfer.files.map(({source,destination})=>[source,destination]),[
+ ['components/telegram/service/http.go','service/client_transport.go'],
+ ['components/telegram/service/settings.go','service/client_settings.go'],
+ ['components/telegram/service/telegram_proxy_race_test.go','service/client_transport_test.go'],
+])
+for (const {source,destination,originalBlob,originalSHA256,destinationSHA256} of transfer.files) {
+ const inherited=`${transfer.filteredHistoryCommit}:${source}`, relocated=`${transfer.relocationCommit}:${destination}`
+ assert.equal(git(['rev-parse',inherited]).toString().trim(),originalBlob)
+ assert.equal(git(['rev-parse',relocated]).toString().trim(),originalBlob)
+ assert.equal(sha256(git(['show',relocated])),originalSHA256)
+ assert.equal(sha256(fs.readFileSync(path.join(root,destination))),destinationSHA256,`mapped source drift: ${destination}`)
+}
 const output=execFileSync('go',['list','-deps','-test','-json','./...'],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024})
 const packages=(output.match(/^{[\s\S]*?^}/gm)??[]).map(JSON.parse)
 assert.ok(packages.length>0)
@@ -51,4 +73,4 @@ for(const filename of walk(root).filter(name=>/\.(go|ts|vue)$/.test(name))) {
  assert.ok(!/from\s+['"]@\//.test(text),`private UI import ${filename}`)
  assert.ok(!/\b(?:M[026][A-C]?|R7|Wave|Phase|Goal)[-_]\w+/.test(text),`development-stage identifier ${filename}`)
 }
-console.log(JSON.stringify({status:'PASS',packages:packages.length,allowedModules:[...allowed],mappedSources:source.files.length,privatePanelImports:0,filteredHistoryPreserved:true}))
+console.log(JSON.stringify({status:'PASS',packages:packages.length,allowedModules:[...allowed],mappedSources:source.files.length+transfer.files.length,privatePanelImports:0,filteredHistoryPreserved:true}))
