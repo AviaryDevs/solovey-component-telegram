@@ -17,6 +17,8 @@ The root Manifest function reads component.json through the canonical shared Hos
 
 The service package accepts the existing scheduler.OperationLease and an approved HTTP client provider. Settings interfaces contain only Telegram-specific reads; the Panel adapter retains encrypted storage and authorized SecretRef resolution. Missing admission fails closed. The settings package owns unchanged keys, defaults, validation, aliases and field definitions. Proxy/SSRF policy remains the existing product owner and is injected for proxy-value validation.
 
+The Telegram transport resolver owns the direct/proxy client cache for a single product binding and releases it at lifecycle stop. The bound factory admits proxy configuration using the product policy. A Core outbound requests a fresh request-owned client from the existing outbound HTTP port. The resolver does not import Core, read settings storage, or start a client before a request.
+
 The Backup owner creates and encrypts a consistent snapshot and supplies an accepted encrypted stream. Telegram owns delivery policy, size checks, filenames/captions and actual-outcome audit records. Database admission, encryption/envelope compatibility, restore transactions and filesystem access remain the product's Backup adapters. There is no generic DB, shell or filesystem port.
 
 Gin routes, sessions, API-token scope, MFA/CSRF, rate limits, audit persistence, settings writes, decrypt-backup CLI registration and Drop Data authorization remain product adapters. The existing Telegram endpoints, manifest identity and durable settings are preserved.
